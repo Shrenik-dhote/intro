@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Fitness Hub - Transform Your Life</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Registration Modal -->
+    <div id="registrationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeRegistrationModal">&times;</span>
+            <h2 class="modal-title">Join Elite Fitness Hub</h2>
+            <p class="modal-subtitle">Create your account to get started</p>
+            <form id="registrationForm" class="verification-form">
+                <input type="text" id="regName" placeholder="Full Name" class="modal-input" required>
+                <input type="email" id="regEmail" placeholder="Email Address" class="modal-input" required>
+                <input type="tel" id="regPhone" placeholder="Phone Number" class="modal-input" required>
+                <input type="password" id="regPassword" placeholder="Password" class="modal-input" required>
+                <button type="submit" class="btn btn-primary btn-full modal-button">Register Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Gmail Verification Modal -->
+    <div id="verificationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closeModal">&times;</span>
+            
+            <!-- Step 1: Gmail Input -->
+            <div id="gmailStep">
+                <h2 class="modal-title">Welcome to Elite Fitness Hub!</h2>
+                <p class="modal-subtitle">Enter your Gmail to receive verification code</p>
+                <form id="gmailForm" class="verification-form">
+                    <input type="email" id="gmailInput" placeholder="Enter your Gmail (e.g., name@gmail.com)" class="modal-input" required>
+                    <div id="gmailError" class="error-message"></div>
+                    <button type="submit" class="btn btn-primary btn-full modal-button">Send OTP</button>
+                </form>
+            </div>
+
+            <!-- Step 2: OTP Verification -->
+            <div id="otpStep" style="display: none;">
+                <h2 class="modal-title">Verify Your Email</h2>
+                <p class="modal-subtitle">We've sent a 6-digit code to <span id="userEmailDisplay" class="email-display"></span></p>
+                <form id="otpForm" class="verification-form">
+                    <div class="otp-inputs">
+                        <input type="text" class="otp-input" maxlength="1" data-index="0">
+                        <input type="text" class="otp-input" maxlength="1" data-index="1">
+                        <input type="text" class="otp-input" maxlength="1" data-index="2">
+                        <input type="text" class="otp-input" maxlength="1" data-index="3">
+                        <input type="text" class="otp-input" maxlength="1" data-index="4">
+                        <input type="text" class="otp-input" maxlength="1" data-index="5">
+                    </div>
+                    <div id="otpError" class="error-message"></div>
+                    <button type="submit" class="btn btn-primary btn-full modal-button">Verify OTP</button>
+                    <p class="resend-code">Didn't receive the code? <span id="resendButton" class="resend-link">Resend OTP</span></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="header-contact">
+                        <span>Call: (092)192-6555</span>
+                        <span class="divider">|</span>
+                        <span>info@elitefitnesshub.com</span>
+                    </div>
+                    <div class="header-notification">
+                        <span>🔔 get notification About Membership Trainers Now</span>
+                    </div>
+                    <div class="header-right">
+                        <a href="#" class="btn btn-outline">Trial now</a>
+                        <a href="#" class="btn btn-primary">Join Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="navbar-content">
+                    <div class="logo">
+                        <img src="images/logo.png" alt="Elite Fitness Hub" class="logo-image" style="height: 60px;">
+                    </div>
+                    <ul class="nav-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#programs">Programs</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">START YOUR FITNESS JOURNEY WITH US.</h1>
+                    <p class="hero-subtitle">Transform Your Body Faster With High-Intensity Workouts, Expert Trainers, And Custom Fitness Programs Made To Push Your Limits.</p>
+                    <a href="#" id="getStartedBtn" class="btn btn-large btn-primary">Get Started Today</a>
+                </div>
+                <div class="hero-image-container">
+                    <div class="hero-image-frame">
+                        <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=elite%20fitness%20hub%20gym%20building%20with%20large%20sign%2C%20three%20story%20fitness%20center%20exterior&image_size=landscape_4_3" alt="Elite Fitness Hub Building" class="hero-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section id="about" class="welcome">
+        <div class="container">
+            <div class="welcome-header">
+                <p class="welcome-tag">JOIN ELITE FITNESS HUB TRANSFORM YOUR LIFE</p>
+            </div>
+            <div class="welcome-content">
+                <div class="welcome-image-left">
+                    <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=two%20men%20working%20out%20in%20gym%2C%20trainer%20helping%20client&image_size=landscape_4_3" alt="Gym Members">
+                </div>
+                <div class="welcome-text">
+                    <h2 class="welcome-title-orange">WELCOME TO GYM AND FITNESS</h2>
+                    <p>At Elite Fitness Hub, We Believe Fitness Is More Than Just A Workout—It's A Lifestyle. Our State-Of-The-Art Facility, Expert Trainers, And A Supportive Community Are Here To Help You Achieve Your Health And Fitness Goals Through Personalized Training, Cutting-Edge Equipment, And A Commitment To Excellence. Join Us And Discover What You're Truly Capable Of.</p>
+                </div>
+                <div class="welcome-image-right">
+                    <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=fit%20man%20with%20crossed%20arms%20in%20gym%2C%20confident%20pose&image_size=landscape_4_3" alt="Fitness Trainer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Programs Section -->
+    <section id="programs" class="programs">
+        <div class="container">
+            <h2 class="section-title">TRAINING PROGRAMS</h2>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-card-image">
+                        <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=modern%20gym%20equipment%20interior%2C%20weight%20training%20area&image_size=landscape_4_3" alt="Gym Equipment">
+                    </div>
+                    <div class="program-card-content">
+                        <p>Redefine Your Fitness With Advanced Equipment, Expert Guidance, And Personalized Programs Tailored To Your Goals.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-card-image">
+                        <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=modern%20gym%20equipment%20interior%2C%20weight%20training%20area&image_size=landscape_4_3" alt="Gym Equipment">
+                    </div>
+                    <div class="program-card-content">
+                        <p>Redefine Your Fitness With Advanced Equipment, Expert Guidance, And Personalized Programs Tailored To Your Goals.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-card-image">
+                        <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=modern%20gym%20equipment%20interior%2C%20weight%20training%20area&image_size=landscape_4_3" alt="Gym Equipment">
+                    </div>
+                    <div class="program-card-content">
+                        <p>Redefine Your Fitness With Advanced Equipment, Expert Guidance, And Personalized Programs Tailored To Your Goals.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Stack Section -->
+    <section class="image-stack-section">
+        <div class="container">
+            <div class="image-stack">
+                <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=two%20men%20exercising%20together%20in%20gym&image_size=landscape_4_3" alt="Fitness 1" class="stack-image stack-image-1">
+                <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=man%20working%20out%20with%20weights%20in%20gym&image_size=landscape_4_3" alt="Fitness 2" class="stack-image stack-image-2">
+                <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=fit%20man%20in%20blue%20tank%20top%20in%20gym&image_size=landscape_4_3" alt="Fitness 3" class="stack-image stack-image-3">
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Member Testimonials</h2>
+            <div class="testimonial-content">
+                <div class="testimonial-slides">
+                    <div class="testimonial-slide active">
+                        <blockquote class="testimonial-quote">
+                            <span class="quote-orange">"Elite Gym Transformed My Life! The Trainers Are Amazing And Supportive."</span>
+                        </blockquote>
+                        <div class="testimonial-author">
+                            <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20Sarah%20M.%2C%20woman%20smiling&image_size=square" alt="Sarah M." class="author-avatar">
+                            <div class="author-info">
+                                <h4>Sarah M., Member</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <blockquote class="testimonial-quote">
+                            <span class="quote-orange">"Best Gym In Town! The Equipment Is Top-Notch And The Atmosphere Is Incredible."</span>
+                        </blockquote>
+                        <div class="testimonial-author">
+                            <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20John%20D.%2C%20man%20smiling&image_size=square" alt="John D." class="author-avatar">
+                            <div class="author-info">
+                                <h4>John D., Member</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <blockquote class="testimonial-quote">
+                            <span class="quote-orange">"I've Lost 30 Pounds In 3 Months! Thanks To The Amazing Trainers Here."</span>
+                        </blockquote>
+                        <div class="testimonial-author">
+                            <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20Mike%20R.%2C%20man%20happy&image_size=square" alt="Mike R." class="author-avatar">
+                            <div class="author-info">
+                                <h4>Mike R., Member</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <blockquote class="testimonial-quote">
+                            <span class="quote-orange">"The Group Classes Are So Much Fun! I Look Forward To Every Session."</span>
+                        </blockquote>
+                        <div class="testimonial-author">
+                            <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20Emily%20K.%2C%20woman%20happy&image_size=square" alt="Emily K." class="author-avatar">
+                            <div class="author-info">
+                                <h4>Emily K., Member</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <blockquote class="testimonial-quote">
+                            <span class="quote-orange">"Professional, Clean, And Friendly! Everything You Need In A Gym!"</span>
+                        </blockquote>
+                        <div class="testimonial-author">
+                            <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20of%20David%20L.%2C%20man%20professional&image_size=square" alt="David L." class="author-avatar">
+                            <div class="author-info">
+                                <h4>David L., Member</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-carousel">
+                    <span class="carousel-dot active" data-index="0"></span>
+                    <span class="carousel-dot" data-index="1"></span>
+                    <span class="carousel-dot" data-index="2"></span>
+                    <span class="carousel-dot" data-index="3"></span>
+                    <span class="carousel-dot" data-index="4"></span>
+                </div>
+                <a href="#" class="btn btn-primary">Read More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="images/logo.png" alt="Elite Fitness Hub" class="logo-image" style="height: 80px;">
+                    </div>
+                    <p class="footer-about">About Elite Gym</p>
+                    <p class="footer-description">Elite Gym Is Your Ultimate Destination For Achieving Fitness Goals. With State-Of-The-Art Equipment, Expert Trainers, And A Supportive Community, We Help You Become The Best Version Of Yourself.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Gym Hours</h4>
+                    <ul class="footer-list">
+                        <li>Mon-Fri: 5AM-11PM</li>
+                        <li>Sat-Sun: 7AM-10PM</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-list">
+                        <li>+91 (003) 123-4567</li>
+                        <li>info@elitegymfitness.com</li>
+                        <li>📍 123 Fitness Street, Gym City, Anytown</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Us</h4>
+                    <form class="contact-form" id="contactForm">
+                        <input type="text" id="name" placeholder="Your Name" class="form-input" required>
+                        <input type="email" id="email" placeholder="Your Email (e.g., name@gmail.com)" class="form-input" required>
+                        <div id="emailError" class="error-message"></div>
+                        <textarea id="message" placeholder="Your message here..." class="form-textarea" required></textarea>
+                        <button type="submit" class="btn btn-primary btn-full">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
